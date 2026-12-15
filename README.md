@@ -4,7 +4,7 @@
 
 Eine freie Frakturschrift in sieben Schnitten. Neun Buchstaben, **c, e, G, h, i, n, s, t und u**, sind nach einem gerasterten Schriftzug neu gezeichnet. Alle anderen Zeichen stammen aus [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) und wurden in der Strichstärke angeglichen.
 
-**Download:** [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/raw/main/download/PeitzerFraktur-2.1.zip) (alle Schnitte als TTF und WOFF2, mit Lizenz)
+**Download:** [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip) (alle Schnitte als TTF und WOFF2, mit Lizenz)
 
 Wie die Schrift an einem Abend entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https://couch-blog.de/2026/12/16/peitzer-fraktur-schriftfamilie/) (ab 16. Dezember 2026), im [Bericht](docs/Peitzer-Fraktur-Bericht.pdf) und in der [Präsentation](docs/Peitzer-Fraktur-Praesentation.pdf).
 
