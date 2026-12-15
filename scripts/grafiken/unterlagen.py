@@ -43,7 +43,7 @@ def slides():
 <li>In einer privaten Vorlage stand ein Wort in Fraktur. Es lag nur als Bild vor, rund 100 Pixel hoch.</li>
 <li>Gesucht war eine Schrift, mit der sich dieses Wort und andere Wörter neu setzen lassen.</li>
 <li>Die Vorlage selbst bleibt privat. Gezeigt werden hier nur die Buchstabenformen, die daraus entstanden sind.</li>
-<li>Alles Folgende geschah an einem Abend, am 15. Dezember 2026.</li></ul></div>
+<li>Alles Folgende geschah am 15. Dezember 2026.</li></ul></div>
 <div style="text-align:center"><img src="{kit.pixel_g(30)}" style="height:470px;image-rendering:pixelated"><div class="cap" style="margin-top:12px">So grob war die Vorlage ungefähr (nachgestellt aus der fertigen Schrift)</div></div></div>'''))
     S.append(text_slide('Die Suche', 'Keine Schrift passte genau', '''<div class="two"><div><ul>
 <li>Elf freie Frakturschriften wurden mit dem Schriftzug verglichen.</li>
@@ -145,7 +145,7 @@ def report():
 <div style="margin:16pt 0 6pt"><span class="duo" data-t="Peitzer Fraktur" style="font-size:66pt;line-height:1.1">Peitzer Fraktur</span></div>
 <div class="fr" style="font-size:24pt">Der Weg der Entstehung</div>
 <div class="rule" style="margin:22pt 60pt"></div>
-<p class="lead" style="text-align:center;max-width:120mm;margin:0 auto">Wie aus neun Buchstaben eines Bildes an einem Abend eine freie Schriftfamilie in sieben Schnitten wurde.</p>
+<p class="lead" style="text-align:center;max-width:120mm;margin:0 auto">Wie aus neun Buchstaben eines Bildes eine freie Schriftfamilie in sieben Schnitten wurde.</p>
 <p style="text-align:center;margin-top:26pt">Matthias Nattke und Uwe Ackermann<br><span style="color:var(--mute)">gebaut zusammen mit Claude</span></p>
 <p style="text-align:center;font-family:Inter;font-size:9pt;color:var(--gold2);margin-top:8pt">{REPO}</p></div>
 
