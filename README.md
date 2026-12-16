@@ -6,7 +6,7 @@ Eine freie Frakturschrift in sieben Schnitten. Neun Buchstaben, **c, e, G, h, i,
 
 **Download:** [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip) (alle Schnitte als TTF und WOFF2, mit Lizenz)
 
-Wie die Schrift an einem Abend entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https://couch-blog.de/peitzer-fraktur) (ab 16. Dezember 2026), im [Bericht](docs/Peitzer-Fraktur-Bericht.pdf) und in der [Präsentation](docs/Peitzer-Fraktur-Praesentation.pdf).
+Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https://couch-blog.de/peitzer-fraktur) (ab 16. Dezember 2026), im [Bericht](docs/Peitzer-Fraktur-Bericht.pdf) und in der [Präsentation](docs/Peitzer-Fraktur-Praesentation.pdf).
 
 *English summary: Peitzer Fraktur is a free blackletter family in seven styles, derived from UnifrakturMaguntia under the SIL Open Font License 1.1. Nine letters (c, e, G, h, i, n, s, t and u) were redrawn from a rasterised piece of lettering; the other weights and styles are computed from the regular outlines. Everything needed to rebuild the fonts is in this repository.*
 
