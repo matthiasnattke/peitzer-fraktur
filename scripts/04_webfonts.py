@@ -3,6 +3,9 @@
 
 Aufruf:
     python3 04_webfonts.py TTF-ORDNER WOFF2-ORDNER
+
+English: Step 4. Save the TTF files as WOFF2 for web pages.
+Usage: python3 04_webfonts.py TTF_DIR WOFF2_DIR
 """
 import glob
 import os

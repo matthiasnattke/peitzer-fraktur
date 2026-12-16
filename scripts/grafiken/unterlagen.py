@@ -1,6 +1,11 @@
 """Präsentation (16:9) und Bericht (A4) zur Entstehung der Peitzer Fraktur als PDF.
 
-Aufruf: python3 unterlagen.py ZIELORDNER BILDERORDNER
+Aufruf: python3 unterlagen.py ZIELORDNER BILDERORDNER [en]
+
+Slides (16:9) and report (A4) on the making of Peitzer Fraktur as PDF.
+Usage: python3 unterlagen.py TARGET_DIR IMAGE_DIR [en]
+With "en" the English versions are written (Peitzer-Fraktur-Slides.pdf and
+Peitzer-Fraktur-Report.pdf); IMAGE_DIR must then hold the English graphics.
 """
 import os
 import sys
@@ -12,6 +17,11 @@ OUT = sys.argv[1]
 MASK = (kit.ROOT / 'sources' / 'buchstaben-maske.png').as_uri()
 BILDER = sys.argv[2]        # Ordner mit den JPG-Fassungen der Grafiken
 REPO = 'github.com/matthiasnattke/peitzer-fraktur'
+if len(sys.argv) > 3 and sys.argv[3] == 'en':
+    kit.SPRACHE = 'en'
+EN = kit.SPRACHE == 'en'
+PDF_FOLIEN = 'Peitzer-Fraktur-Slides.pdf' if EN else 'Peitzer-Fraktur-Praesentation.pdf'
+PDF_BERICHT = 'Peitzer-Fraktur-Report.pdf' if EN else 'Peitzer-Fraktur-Bericht.pdf'
 
 # ------------------------------------------------------------------ Folien
 SCSS = '''
@@ -235,12 +245,12 @@ def report():
 if __name__ == '__main__':
     with sync_playwright() as p:
         br = p.chromium.launch()
-        html, n = slides(); open(f'{OUT}/folien.html', 'w').write(html)
+        html, n = slides(); html = kit.uebersetzen(html); open(f'{OUT}/folien.html', 'w').write(html)
         pg = br.new_page(viewport={'width': 1600, 'height': 900}); pg.goto(f'file://{OUT}/folien.html'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(400)
-        pg.pdf(path=f'{OUT}/Peitzer-Fraktur-Praesentation.pdf', width='1600px', height='900px', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'}); pg.close()
-        open(f'{OUT}/bericht.html', 'w').write(report())
+        pg.pdf(path=f'{OUT}/{PDF_FOLIEN}', width='1600px', height='900px', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'}); pg.close()
+        open(f'{OUT}/bericht.html', 'w').write(kit.uebersetzen(report()))
         pg = br.new_page(viewport={'width': 794, 'height': 1123}); pg.goto(f'file://{OUT}/bericht.html'); pg.evaluate('document.fonts.ready'); pg.wait_for_timeout(400)
-        pg.pdf(path=f'{OUT}/Peitzer-Fraktur-Bericht.pdf', format='A4', print_background=True, display_header_footer=True, header_template='<span></span>',
-               footer_template='<div style="width:100%;font-family:Inter,sans-serif;font-size:7.5pt;color:#9C7B3F;padding:0 20mm;display:flex;justify-content:space-between"><span>Peitzer Fraktur · Der Weg der Entstehung</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+        pg.pdf(path=f'{OUT}/{PDF_BERICHT}', format='A4', print_background=True, display_header_footer=True, header_template='<span></span>',
+               footer_template=kit.uebersetzen('<div style="width:100%;font-family:Inter,sans-serif;font-size:7.5pt;color:#9C7B3F;padding:0 20mm;display:flex;justify-content:space-between"><span>Peitzer Fraktur · Der Weg der Entstehung</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'),
                margin={'top': '22mm', 'bottom': '22mm', 'left': '20mm', 'right': '20mm'}); pg.close()
         br.close(); print('slides', n)

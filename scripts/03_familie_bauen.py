@@ -16,6 +16,13 @@ dazu Light, Kontur und Versal als eigene Menüeinträge.
 
 Aufruf:
     python3 03_familie_bauen.py ZWISCHENSCHRIFT.ttf ZIELORDNER
+
+English: Step 3. Build the family from the intermediate font: Regular, Bold,
+Italic and Bold Italic (one family, switchable with bold/italic), plus Light,
+Kontur (outline) and Versal (capitals) as separate menu entries. Inherited glyphs
+are emboldened by 6 units per side; Light and Bold move the outline 20 units per
+side inwards or outwards; Italic is a 10 degree slant.
+Usage: python3 03_familie_bauen.py INTERMEDIATE.ttf TARGET_DIR
 """
 import sys, os, math, copy
 from fontTools.ttLib import TTFont
