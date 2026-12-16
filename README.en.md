@@ -20,8 +20,6 @@ The style names Kontur (outline) and Versal (capitals), the file names and the f
 - **Ligatures ch, ck and tz:** composed from the new letter shapes. Applications that support ligatures insert them automatically while typing.
 - **Two ornaments:** a carp at U+E000 and the Peitz fortress tower at U+E001, both drawn in simplified form. The characters are in Unicode’s Private Use Area and can be copied from here: `` (carp), `` (tower). Without the font they appear as empty boxes.
 
-The report, the slides and the other graphics describe version 2.1.
-
 ## The styles
 
 ![The seven styles](specimens/en/02-familie.webp)

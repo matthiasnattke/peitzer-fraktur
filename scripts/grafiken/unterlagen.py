@@ -85,8 +85,8 @@ def slides():
 <li><b>Ligaturen:</b> 38 von 65 Regeln enthielten einen der neun Buchstaben, etwa ch, ck, tz und fi. Sie wurden entfernt, sonst wäre dort die alte Form erschienen.</li>
 <li><b>Umlaut:</b> Das ü ist aus dem neuen u und den alten Punkten neu zusammengesetzt.</li>
 <li><b>Name:</b> Die Lizenz reserviert den Namen UnifrakturMaguntia. Die Abwandlung heißt deshalb Peitzer Fraktur.</li></ul></div>
-<div style="text-align:center;padding-top:20px"><div class="fr" style="font-size:150px;line-height:1.1"><span style="color:var(--red)">ch</span> <span style="color:var(--red)">tz</span> <span style="color:var(--red)">ü</span></div>
-<div class="cap" style="margin-top:10px">Einzelbuchstaben statt Ligaturen, neues ü</div>
+<div style="text-align:center;padding-top:20px;font-feature-settings:'liga' 0,'rlig' 0"><div class="fr" style="font-size:150px;line-height:1.1"><span style="color:var(--red)">ch</span> <span style="color:var(--red)">tz</span> <span style="color:var(--red)">ü</span></div>
+<div class="cap" style="margin-top:10px">Stand 2.1: Einzelbuchstaben statt Ligaturen, neues ü</div>
 <div class="fr" style="font-size:110px;line-height:1.2;margin-top:44px">Schützenfest</div><div class="cap">Mischsatz aus neuen und übernommenen Zeichen</div></div></div>'''))
     S.append(kit.g_zeichensatz())
     S.append(kit.g_gewichte())
@@ -107,6 +107,7 @@ def slides():
 <li><b>Ersatzschrift.</b> PowerPoint zeigte nach dem Installieren eine serifenlose Schrift. Es liest die Schriftliste nur beim Start.</li></ul></div><div><ul>
 <li><b>Zu tief.</b> Die Überschrift ragte in die Zeile darunter. Am oberen Rand verankert, setzt PowerPoint die Zeile tiefer als berechnet. Unten verankert sank die Abweichung in der Vorschau von 8 auf 2 Punkt.</li>
 <li><b>Knötchen im Light.</b> Die erste Fassung schützte Haarstriche mit einem Umweg und erzeugte kleine Verdickungen. Version 2.1 trägt einfach gleichmäßig ab.</li></ul></div></div>'''))
+    S.append(kit.g_lokal())
     b = kit.g_beispiele().replace('style="width:1600px;height:1050px"', 'style="width:1600px;height:1050px;zoom:0.857;margin:0 auto"')
     S.append(f'<div class="g" style="width:1600px;height:900px"><div style="position:absolute;left:114px;top:0">{b}</div></div>')
     S.append(text_slide('Mitnehmen', 'Download und Lizenz', f'''<div class="two"><div><ul>
@@ -144,14 +145,14 @@ code{font-family:'DejaVu Sans Mono',monospace;font-size:8.6pt;background:rgba(15
 a{color:var(--red);text-decoration:none}
 '''
 IMG = {'g_weg': '03-weg', 'g_vergleich': '04-vergleich', 'g_zeichensatz': '08-zeichensatz', 'g_gewichte': '05-strichstaerken',
-       'g_familie': '02-familie', 'g_kontur': '06-zweifarbig', 'g_anker': '09-powerpoint'}
+       'g_familie': '02-familie', 'g_kontur': '06-zweifarbig', 'g_anker': '09-powerpoint', 'g_lokal': '10-lokal'}
 def fig(name, caption):
     datei = next(f for f in (f'{IMG[name]}.jpg', f'{IMG[name]}.png', f'{IMG[name]}.webp') if os.path.exists(os.path.join(BILDER, f)))
     return f'<figure><img src="file://{os.path.abspath(BILDER)}/{datei}" style="width:124mm;display:block;margin:0 auto;border:1px solid rgba(156,123,63,.5)"><figcaption>{caption}</figcaption></figure>'
 
 def report():
     b = f'''
-<div class="cover"><div class="lab" style="font-size:9pt">Bericht · 15. Dezember 2026</div>
+<div class="cover"><div class="lab" style="font-size:9pt">Bericht · Version 2.2 · 16. Dezember 2026</div>
 <div style="margin:16pt 0 6pt"><span class="duo" data-t="Peitzer Fraktur" style="font-size:66pt;line-height:1.1">Peitzer Fraktur</span></div>
 <div class="fr" style="font-size:24pt">Der Weg der Entstehung</div>
 <div class="rule" style="margin:22pt 60pt"></div>
@@ -161,7 +162,7 @@ def report():
 
 <h2>Zusammenfassung</h2>
 <p class="lead">Die Peitzer Fraktur ist eine Abwandlung der freien Schrift UnifrakturMaguntia. Neun Buchstaben, c, e, G, h, i, n, s, t und u, sind nach einem gerasterten Schriftzug neu gezeichnet. Die übrigen Zeichen stammen aus der Grundschrift und wurden in der Strichstärke angeglichen.</p>
-<ul><li>Sieben Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur und Versal, mit je 270 Zeichen.</li>
+<ul><li>Sieben Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur und Versal, mit je 288 Zeichen (bis Version 2.1 waren es 270).</li>
 <li>Nur Regular enthält gezeichnete Formen. Alle anderen Schnitte sind daraus berechnet.</li>
 <li>Die Schrift steht unter der SIL Open Font License 1.1 und liegt samt Bauskripten auf GitHub.</li>
 <li>Die Vorlage, aus der der Schriftzug stammt, ist privat und nicht Teil der Veröffentlichung. Die Schrift lässt sich trotzdem vollständig aus den veröffentlichten Quellen neu bauen.</li></ul>
@@ -229,9 +230,17 @@ def report():
 <li>Die Konturen sind etwas grob, weil die Vorlage nur rund 100 Pixel hoch war.</li>
 <li>Light und Bold sind berechnet, nicht gezeichnet. Ein Schriftgestalter würde Strichkontrast und Innenräume von Hand ausgleichen.</li>
 <li>Die Herkunft des Schriftzugs ist unbekannt. Unter den geprüften Schriften fand sich keine Übereinstimmung.</li>
-<li>Ligaturen mit den neun Buchstaben fehlen, auch die in Fraktur üblichen ch, ck und tz.</li></ul>
+<li>Die Ligaturen ch, ck und tz sind seit Version 2.2 wieder da, aber aus Einzelformen zusammengeschoben. Weitere Ligaturen mit den neun Buchstaben fehlen.</li></ul>
 
-<h2>9 Dateien und Lizenz</h2>
+<h2>9 Version 2.2: drei Peitzer Eigenheiten</h2>
+<p>Am 16. Dezember 2026 kamen drei Ergänzungen dazu, die mit dem Ort zu tun haben. Jeder Schnitt hat seitdem 288 Zeichen; die vorhandenen Zeichen blieben unverändert. Die Abschnitte 1 bis 8 beschreiben den Weg bis Version 2.1.</p>
+<ul><li><b>Niedersorbische Buchstaben.</b> č, ć, ě, ł, ń, ŕ, ś und ź, klein und groß. Die Akzente stammen aus vorhandenen Zeichen der Grundschrift und sitzen über den neuen Grundformen; ł und Ł haben einen Schrägstrich durch den Stamm. Damit lassen sich Namen wie Picnjo, Chóśebuz und Błota setzen.</li>
+<li><b>Ligaturen.</b> ch, ck und tz sind aus den neuen Einzelformen zusammengesetzt: Der zweite Buchstabe rückt heran, bis sich die Formen leicht überlappen. Die Regeln sind wieder eingetragen, ſch folgt mit.</li>
+<li><b>Zierstücke.</b> Ein Karpfen (U+E000) und der Peitzer Festungsturm (U+E001), beide vereinfacht aus Grundformen gezeichnet, der Turm nach einem Foto.</li></ul>
+{fig('g_lokal', "Abbildung 9: Die drei Ergänzungen der Version 2.2.")}
+<div class="box"><b>Grenzen der Ergänzungen:</b> Die sorbischen Buchstaben hat kein Muttersprachler geprüft, der Strich im Ł ist knapp. Die Ligaturen sind zusammengeschoben, nicht gezeichnet. Im Schnitt Italic stehen die Zierstücke schräg.</div>
+
+<h2>10 Dateien und Lizenz</h2>
 <table><tr><th>Ordner</th><th>Inhalt</th></tr>
 <tr><td><code>fonts/ttf</code>, <code>fonts/webfonts</code></td><td>Sieben Schnitte als TTF und WOFF2</td></tr>
 <tr><td><code>sources</code></td><td>Maske der neun Buchstaben, Grundschrift UnifrakturMaguntia mit Lizenz</td></tr>

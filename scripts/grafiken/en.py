@@ -7,8 +7,8 @@ Used by kit.uebersetzen() when kit.SPRACHE is 'en'.
 SEG = {
     'Peitzer Fraktur – Bericht':
         'Peitzer Fraktur – Report',
-    'Bericht · 15. Dezember 2026':
-        'Report · 15 December 2026',
+    'Bericht · Version 2.2 · 16. Dezember 2026':
+        'Report · version 2.2 · 16 December 2026',
     'Wie aus neun Buchstaben eines Bildes eine freie Schriftfamilie in sieben Schnitten wurde.':
         'How nine letters from an image became a free type family in seven styles.',
     'Matthias Nattke und Uwe Ackermann<br><span style="color:var(--mute)">gebaut zusammen mit Claude</span>':
@@ -17,8 +17,8 @@ SEG = {
         'Summary',
     'Die Peitzer Fraktur ist eine Abwandlung der freien Schrift UnifrakturMaguntia. Neun Buchstaben, c, e, G, h, i, n, s, t und u, sind nach einem gerasterten Schriftzug neu gezeichnet. Die übrigen Zeichen stammen aus der Grundschrift und wurden in der Strichstärke angeglichen.':
         'Peitzer Fraktur is a derivative of the free typeface UnifrakturMaguntia. Nine letters, c, e, G, h, i, n, s, t and u, were redrawn from a rasterised piece of lettering. The remaining glyphs come from the base font and were adjusted in stroke weight.',
-    'Sieben Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur und Versal, mit je 270 Zeichen.':
-        'Seven styles: Light, Regular, Bold, Italic, Bold Italic, Kontur (outline) and Versal (capitals), each with 270 glyphs.',
+    'Sieben Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur und Versal, mit je 288 Zeichen (bis Version 2.1 waren es 270).':
+        'Seven styles: Light, Regular, Bold, Italic, Bold Italic, Kontur (outline) and Versal (capitals), each with 288 glyphs (270 up to version 2.1).',
     'Nur Regular enthält gezeichnete Formen. Alle anderen Schnitte sind daraus berechnet.':
         'Only Regular contains drawn shapes. All other styles are computed from it.',
     'Die Schrift steht unter der SIL Open Font License 1.1 und liegt samt Bauskripten auf GitHub.':
@@ -157,10 +157,10 @@ SEG = {
         'Light and Bold are computed, not drawn. A type designer would balance stroke contrast and counters by hand.',
     'Die Herkunft des Schriftzugs ist unbekannt. Unter den geprüften Schriften fand sich keine Übereinstimmung.':
         'The origin of the lettering is unknown. No match was found among the typefaces checked.',
-    'Ligaturen mit den neun Buchstaben fehlen, auch die in Fraktur üblichen ch, ck und tz.':
-        'Ligatures with the nine letters are missing, including ch, ck and tz, which are customary in Fraktur.',
-    '9 Dateien und Lizenz':
-        '9 Files and licence',
+    'Die Ligaturen ch, ck und tz sind seit Version 2.2 wieder da, aber aus Einzelformen zusammengeschoben. Weitere Ligaturen mit den neun Buchstaben fehlen.':
+        'The ligatures ch, ck and tz have been back since version 2.2, but are pushed together from single shapes. Other ligatures with the nine letters are missing.',
+    '10 Dateien und Lizenz':
+        '10 Files and licence',
     'Ordner':
         'Folder',
     'Inhalt':
@@ -279,8 +279,8 @@ SEG = {
         '<b>Umlaut:</b> The ü is rebuilt from the new u and the old dots.',
     '<b>Name:</b> Die Lizenz reserviert den Namen UnifrakturMaguntia. Die Abwandlung heißt deshalb Peitzer Fraktur.':
         '<b>Name:</b> The licence reserves the name UnifrakturMaguntia. The derivative is therefore called Peitzer Fraktur.',
-    'Einzelbuchstaben statt Ligaturen, neues ü':
-        'Single letters instead of ligatures, new ü',
+    'Stand 2.1: Einzelbuchstaben statt Ligaturen, neues ü':
+        'As of 2.1: single letters instead of ligatures, new ü',
     'Mischsatz aus neuen und übernommenen Zeichen':
         'Mixed setting of new and inherited glyphs',
     'Zeichensatz (Auswahl)':
@@ -372,6 +372,21 @@ SEG = {
 }
 
 SEG.update({
+    '9 Version 2.2: drei Peitzer Eigenheiten':
+        '9 Version 2.2: three local features',
+    'Am 16. Dezember 2026 kamen drei Ergänzungen dazu, die mit dem Ort zu tun haben. Jeder Schnitt hat seitdem 288 Zeichen; die vorhandenen Zeichen blieben unverändert. Die Abschnitte 1 bis 8 beschreiben den Weg bis Version 2.1.':
+        'On 16 December 2026 three additions were made that have to do with the place. Every style has had 288 glyphs since then; the existing glyphs remained unchanged. Sections 1 to 8 describe the process up to version 2.1.',
+    '<b>Niedersorbische Buchstaben.</b> č, ć, ě, ł, ń, ŕ, ś und ź, klein und groß. Die Akzente stammen aus vorhandenen Zeichen der Grundschrift und sitzen über den neuen Grundformen; ł und Ł haben einen Schrägstrich durch den Stamm. Damit lassen sich Namen wie Picnjo, Chóśebuz und Błota setzen.':
+        '<b>Lower Sorbian letters.</b> č, ć, ě, ł, ń, ŕ, ś and ź, lowercase and capital. The accents come from existing glyphs of the base font and sit above the new base shapes; ł and Ł have a diagonal stroke through the stem. Names such as Picnjo, Chóśebuz and Błota can now be set. Lower Sorbian is the Slavic language of the region around Peitz and Cottbus.',
+    '<b>Ligaturen.</b> ch, ck und tz sind aus den neuen Einzelformen zusammengesetzt: Der zweite Buchstabe rückt heran, bis sich die Formen leicht überlappen. Die Regeln sind wieder eingetragen, ſch folgt mit.':
+        '<b>Ligatures.</b> ch, ck and tz are composed from the new single shapes: the second letter moves closer until the shapes overlap slightly. The rules have been entered again, and ſch follows along.',
+    '<b>Zierstücke.</b> Ein Karpfen (U+E000) und der Peitzer Festungsturm (U+E001), beide vereinfacht aus Grundformen gezeichnet, der Turm nach einem Foto.':
+        '<b>Ornaments.</b> A carp (U+E000) and the Peitz fortress tower (U+E001), both drawn in simplified form from basic shapes, the tower after a photograph.',
+    'Abbildung 9: Die drei Ergänzungen der Version 2.2.':
+        'Figure 9: The three additions of version 2.2.',
+    '<b>Grenzen der Ergänzungen:</b> Die sorbischen Buchstaben hat kein Muttersprachler geprüft, der Strich im Ł ist knapp. Die Ligaturen sind zusammengeschoben, nicht gezeichnet. Im Schnitt Italic stehen die Zierstücke schräg.':
+        '<b>Limits of the additions:</b> No native speaker has checked the Sorbian letters, and the stroke of the Ł is rather short. The ligatures are pushed together, not drawn. In the Italic style the ornaments are slanted.',
+
     'Neu in Version 2.2': 'New in version 2.2',
     'Niedersorbisch': 'Lower Sorbian',
     'Ligaturen': 'Ligatures',

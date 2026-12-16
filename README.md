@@ -18,8 +18,6 @@ Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https:/
 - **Ligaturen ch, ck und tz:** aus den neuen Buchstabenformen zusammengesetzt. Programme, die Ligaturen unterstützen, setzen sie beim Schreiben von selbst ein.
 - **Zwei Zierstücke:** ein Karpfen auf U+E000 und der Peitzer Festungsturm auf U+E001, beide vereinfacht gezeichnet. Die Zeichen liegen im privaten Bereich von Unicode und lassen sich hier kopieren: `` (Karpfen), `` (Turm). Ohne die Schrift erscheinen sie als leere Kästchen.
 
-Bericht, Präsentation und die übrigen Grafiken beschreiben den Stand von Version 2.1.
-
 ## Die Schnitte
 
 ![Die sieben Schnitte](specimens/02-familie.webp)
