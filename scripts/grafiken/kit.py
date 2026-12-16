@@ -103,7 +103,7 @@ def g_titel():
 <div style="position:absolute;top:486px;left:260px;right:260px" class="rule"></div>
 <div style="position:absolute;top:528px;left:0;right:0;text-align:center;line-height:1">{chips}</div>
 <div style="position:absolute;top:650px;left:0;right:0;text-align:center;font-size:34px;font-style:italic;color:var(--mute)">Neun Buchstaben nach einem Schriftzug gezeichnet, der Rest aus UnifrakturMaguntia</div>
-<div style="position:absolute;bottom:84px;left:0;right:0;text-align:center" class="lab">270 Zeichen · SIL Open Font License 1.1 · Dezember 2026</div></div>'''
+<div style="position:absolute;bottom:84px;left:0;right:0;text-align:center" class="lab">288 Zeichen · SIL Open Font License 1.1 · Dezember 2026</div></div>'''
 
 def g_familie():
     rows = [('Light', 'frl', 'Über den Teichen liegt Nebel'), ('Regular', 'fr', 'Zwölf Boxkämpfer jagen Viktor'), ('Bold', 'frb', 'Glockenschlag um Mitternacht'),
@@ -211,6 +211,22 @@ def g_anker():
 <div style="position:absolute;top:262px;left:130px;right:130px;display:flex;justify-content:space-between">{panel("Oben verankert: Schrift rutscht in die nächste Zeile", False, 34)}{panel("Unten verankert: Vorschau nur 2 Punkt daneben", True, 0)}</div>
 <div style="position:absolute;bottom:84px;left:190px;right:190px;text-align:center" class="cap">PowerPoint setzt die Zeile tiefer, als die Maße der Schriftdatei erwarten lassen. Hängt das Textfeld an seiner Unterkante, wirkt sich der zusätzliche Raum darüber kaum noch aus.</div></div>'''
 
+def g_lokal():
+    def spalte(titel, gross, klein, text):
+        return f'''<div class="card" style="width:440px;height:520px;padding:26px 22px;text-align:center">
+<div class="lab" style="color:var(--ink)">{titel}</div>
+<div style="height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center">{gross}</div>
+<div class="fr" style="font-size:40px;line-height:1.2;white-space:nowrap">{klein}</div><div class="cap" style="margin-top:14px">{text}</div></div>'''
+    a = spalte('Niedersorbisch', '<div class="fr" style="font-size:86px;line-height:1.15;color:var(--red)">č ć ě ł ń</div><div class="fr" style="font-size:86px;line-height:1.15;color:var(--red)">ŕ ś ź Ł Ź</div>',
+               'Picnjo · Chóśebuz · Błota', 'Sechzehn Buchstaben für Ortsnamen und Texte der Region')
+    b = spalte('Ligaturen', '<div class="fr" style="font-size:150px;line-height:1.1;color:var(--red)">ch ck tz</div>',
+               'Buch · Glück · Platz', 'Aus den neuen Formen zusammengesetzt, ersetzen sich beim Schreiben von selbst')
+    c = spalte('Zierstücke', '<div class="fr" style="font-size:150px;line-height:1.1;color:var(--red)">&#xE000; &#xE001;</div>',
+               '&#xE001; Peitz &#xE000;', 'Karpfen und Peitzer Festungsturm, vereinfacht, auf U+E000 und U+E001')
+    return f'''<div class="g" style="width:1600px;height:900px"><div class="frame"></div>
+<div style="position:absolute;top:84px;left:0;right:0;text-align:center"><div class="lab">Neu in Version 2.2</div><div class="ttl" style="margin-top:6px">Drei Peitzer Eigenheiten</div></div>
+<div style="position:absolute;top:262px;left:110px;right:110px;display:flex;justify-content:space-between">{a}{b}{c}</div></div>'''
+
 GRAFIKEN = {'01-titelbild': (g_titel, 1600, 900), '02-familie': (g_familie, 1600, 900), '03-weg': (g_weg, 1600, 900), '04-vergleich': (g_vergleich, 1600, 900),
             '05-strichstaerken': (g_gewichte, 1600, 900), '06-zweifarbig': (g_kontur, 1600, 900), '07-beispiele': (g_beispiele, 1600, 1050),
-            '08-zeichensatz': (g_zeichensatz, 1600, 900), '09-powerpoint': (g_anker, 1600, 900)}
+            '08-zeichensatz': (g_zeichensatz, 1600, 900), '09-powerpoint': (g_anker, 1600, 900), '10-lokal': (g_lokal, 1600, 900)}

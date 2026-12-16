@@ -6,11 +6,21 @@
 
 A free Fraktur (blackletter) typeface in seven styles. Nine letters, **c, e, G, h, i, n, s, t and u**, were redrawn from a rasterised piece of lettering. All other glyphs come from [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) and were adjusted in stroke weight.
 
-**Download:** [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip) (all styles as TTF and WOFF2, with licence)
+**Download:** version 2.2 is in [`fonts/ttf`](fonts/ttf) and [`fonts/webfonts`](fonts/webfonts). The package of the previous version: [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip).
 
 How the typeface was made is told in the [blog post on couch-blog.de](https://couch-blog.de/peitzer-fraktur), in the [report](docs/Peitzer-Fraktur-Report.pdf) and in the [slides](docs/Peitzer-Fraktur-Slides.pdf).
 
 The style names Kontur (outline) and Versal (capitals), the file names and the font menu names are German and stay as they are.
+
+## New in version 2.2: three local features
+
+![Lower Sorbian letters, ligatures and ornaments](specimens/en/10-lokal.webp)
+
+- **Lower Sorbian letters:** č, ć, ě, ł, ń, ŕ, ś and ź, lowercase and capital. Together with š, ž and ó, which already existed, names such as Picnjo, Chóśebuz or Błota can now be set. Lower Sorbian is the Slavic language of the region around Peitz (Picnjo) and Cottbus (Chóśebuz).
+- **Ligatures ch, ck and tz:** composed from the new letter shapes. Applications that support ligatures insert them automatically while typing.
+- **Two ornaments:** a carp at U+E000 and the Peitz fortress tower at U+E001, both drawn in simplified form. The characters are in Unicode’s Private Use Area and can be copied from here: `` (carp), `` (tower). Without the font they appear as empty boxes.
+
+The report, the slides and the other graphics describe version 2.1.
 
 ## The styles
 
@@ -26,7 +36,7 @@ The style names Kontur (outline) and Versal (capitals), the file names and the f
 | Kontur | Peitzer Fraktur Kontur | ring around the outline, 12 units outside and 26 inside |
 | Versal | Peitzer Fraktur Versal | lowercase letters point to the capitals |
 
-Every style has 270 glyphs. One unit is 1/2048 of the font size.
+Every style has 288 glyphs. One unit is 1/2048 of the font size.
 
 ## Installing
 
@@ -97,7 +107,9 @@ The scripts and file names are German; each script has an English description at
 - Only nine letters go back to the lettering. All other shapes are UnifrakturMaguntia.
 - The template was only about 100 pixels high. The contours of the nine letters are therefore somewhat coarse.
 - Light and Bold are computed, not drawn. Italic is a slanted Regular.
-- Ligatures with the nine letters are missing, including ch, ck and tz.
+- The ligatures ch, ck and tz are pushed together from single shapes, not drawn specially. Other ligatures with the nine letters are missing.
+- The Lower Sorbian letters are composed of base shape and accent; no native speaker has checked them. The stroke of the Ł came out rather short.
+- In the Italic style the ornaments are slanted too. The Versal style has no ligatures.
 - ë, ì, í, î, ï and š still have the base shape from UnifrakturMaguntia.
 - The origin of the lettering is unknown. No match was found among eleven free Fraktur typefaces and the 75 Fraktur families at Adobe Fonts.
 - The typeface has been seen in PowerPoint for Mac and in Font Book on macOS. Windows and other applications have not been tested.

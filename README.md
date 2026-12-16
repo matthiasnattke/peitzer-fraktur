@@ -6,9 +6,19 @@
 
 Eine freie Frakturschrift in sieben Schnitten. Neun Buchstaben, **c, e, G, h, i, n, s, t und u**, sind nach einem gerasterten Schriftzug neu gezeichnet. Alle anderen Zeichen stammen aus [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) und wurden in der Strichstärke angeglichen.
 
-**Download:** [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip) (alle Schnitte als TTF und WOFF2, mit Lizenz)
+**Download:** Version 2.2 liegt in [`fonts/ttf`](fonts/ttf) und [`fonts/webfonts`](fonts/webfonts). Das Paket der Vorversion: [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip).
 
 Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https://couch-blog.de/peitzer-fraktur), im [Bericht](docs/Peitzer-Fraktur-Bericht.pdf) und in der [Präsentation](docs/Peitzer-Fraktur-Praesentation.pdf).
+
+## Neu in Version 2.2: drei Peitzer Eigenheiten
+
+![Niedersorbische Buchstaben, Ligaturen und Zierstücke](specimens/10-lokal.webp)
+
+- **Niedersorbische Buchstaben:** č, ć, ě, ł, ń, ŕ, ś und ź, klein und groß. Zusammen mit š, ž und ó, die es schon gab, lassen sich damit Namen wie Picnjo, Chóśebuz oder Błota setzen.
+- **Ligaturen ch, ck und tz:** aus den neuen Buchstabenformen zusammengesetzt. Programme, die Ligaturen unterstützen, setzen sie beim Schreiben von selbst ein.
+- **Zwei Zierstücke:** ein Karpfen auf U+E000 und der Peitzer Festungsturm auf U+E001, beide vereinfacht gezeichnet. Die Zeichen liegen im privaten Bereich von Unicode und lassen sich hier kopieren: `` (Karpfen), `` (Turm). Ohne die Schrift erscheinen sie als leere Kästchen.
+
+Bericht, Präsentation und die übrigen Grafiken beschreiben den Stand von Version 2.1.
 
 ## Die Schnitte
 
@@ -24,7 +34,7 @@ Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https:/
 | Kontur | Peitzer Fraktur Kontur | Ring um den Umriss, 12 Einheiten außen und 26 innen |
 | Versal | Peitzer Fraktur Versal | Kleinbuchstaben zeigen auf die Großbuchstaben |
 
-Jeder Schnitt hat 270 Zeichen. Eine Einheit ist 1/2048 der Schriftgröße.
+Jeder Schnitt hat 288 Zeichen. Eine Einheit ist 1/2048 der Schriftgröße.
 
 ## Installieren
 
@@ -93,7 +103,9 @@ python3 scripts/04_webfonts.py build/ttf build/webfonts
 - Nur neun Buchstaben gehen auf den Schriftzug zurück. Alle anderen Formen sind UnifrakturMaguntia.
 - Die Vorlage war nur rund 100 Pixel hoch. Die Konturen der neun Buchstaben sind deshalb etwas grob.
 - Light und Bold sind berechnet, nicht gezeichnet. Italic ist eine schräggestellte Regular.
-- Ligaturen mit den neun Buchstaben fehlen, auch ch, ck und tz.
+- Die Ligaturen ch, ck und tz sind aus Einzelformen zusammengeschoben, nicht eigens gezeichnet. Weitere Ligaturen mit den neun Buchstaben fehlen.
+- Die niedersorbischen Buchstaben sind aus Grundform und Akzent zusammengesetzt; ein Muttersprachler hat sie nicht geprüft. Der Strich im Ł ist knapp geraten.
+- Im Schnitt Italic stehen auch die Zierstücke schräg. Im Schnitt Versal gibt es keine Ligaturen.
 - ë, ì, í, î, ï und š haben noch die Grundform aus UnifrakturMaguntia.
 - Die Herkunft des Schriftzugs ist unbekannt. Unter elf freien Frakturschriften und den 75 Frakturfamilien bei Adobe Fonts fand sich keine Übereinstimmung.
 - Gesehen wurde die Schrift in PowerPoint für Mac und in der Schriftsammlung von macOS. Windows und andere Programme sind nicht getestet.
