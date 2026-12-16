@@ -1,6 +1,8 @@
 FONTLOG – Peitzer Fraktur
 =========================
 
+(English version below.)
+
 Dieses Dokument beschreibt die Schriftsoftware Peitzer Fraktur, ihre Herkunft
 und ihre Änderungen. Es gehört zur Schrift und sollte mit ihr weitergegeben
 werden.
@@ -55,3 +57,65 @@ Peter Wiegel – Mainzer Fraktur, Grundlage von UnifrakturMaguntia
 Matthias Nattke, Uwe Ackermann – Peitzer Fraktur,
   https://github.com/matthiasnattke/peitzer-fraktur
 Claude (Anthropic) – Skripte und Berechnung der Peitzer Fraktur
+
+
+==========================================================================
+English version
+==========================================================================
+
+FONTLOG – Peitzer Fraktur
+=========================
+
+This document describes the font software Peitzer Fraktur, its origin and
+its changes. It belongs to the typeface and should be distributed with it.
+
+Basics
+------
+Peitzer Fraktur is a derivative of the typeface UnifrakturMaguntia
+(Copyright (c) 2010 j. 'mach' wust, with Reserved Font Name
+UnifrakturMaguntia; Copyright (c) 2009 Peter Wiegel). Like its base it is
+released under the SIL Open Font License, Version 1.1 (see OFL.txt).
+
+The letters c, e, G, h, i, n, s, t and u were redrawn from a rasterised
+piece of lettering. The ü is composed of the new u and the dots of the base
+font. All other glyphs come from UnifrakturMaguntia and were adjusted in
+stroke weight.
+
+Changes
+-------
+15 December 2026 – Version 2.1
+- Light recomputed: the outline is moved evenly by 20 units per side
+  inwards, by less for 9 glyphs. Version 2.0 had small thickenings on the
+  hairlines.
+- Other styles unchanged in shape, only version number and notice text.
+
+15 December 2026 – Version 2.0
+- Family of seven styles: Light, Regular, Bold, Italic, Bold Italic,
+  Kontur (outline), Versal (capitals).
+- Inherited glyphs emboldened by 6 units per side.
+- Bold: outline 20 units per side outwards. Italic: slanted by 10 degrees.
+  Kontur: ring 12 units outwards, 26 inwards. Versal: lowercase letters
+  point to the capitals.
+
+15 December 2026 – Version 1.0
+- Nine letters traced from a mask (potrace) and put into
+  UnifrakturMaguntia.
+- 38 of 65 ligature rules removed that contained one of these letters.
+- ü recomposed.
+- Name changed, because the name UnifrakturMaguntia is reserved.
+
+Known limitations
+-----------------
+- ë, ì, í, î, ï and š still have the base shape from UnifrakturMaguntia.
+- Ligatures with the nine letters are missing (ch, ck, tz, fi and others).
+- Light and Bold are computed, not drawn.
+- The origin of the lettering from which the nine letters were drawn is
+  unknown.
+
+Contributors
+------------
+j. 'mach' wust – UnifrakturMaguntia
+Peter Wiegel – Mainzer Fraktur, the basis of UnifrakturMaguntia
+Matthias Nattke, Uwe Ackermann – Peitzer Fraktur,
+  https://github.com/matthiasnattke/peitzer-fraktur
+Claude (Anthropic) – scripts and computation of Peitzer Fraktur

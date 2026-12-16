@@ -1,12 +1,18 @@
 #!/usr/bin/env python3
-"""Alle Grafiken als PNG rendern.  Aufruf: python3 grafiken.py ZIELORDNER [name ...]"""
+"""Alle Grafiken als PNG rendern.  Aufruf: python3 grafiken.py ZIELORDNER [--en] [name ...]
+
+Render all graphics as PNG.  Usage: python3 grafiken.py TARGET_DIR [--en] [name ...]
+With --en the labels are English.
+"""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit
 from playwright.sync_api import sync_playwright      # pip install playwright && playwright install chromium
 
-ziel = sys.argv[1]; nur = sys.argv[2:]
+ziel = sys.argv[1]; nur = [a for a in sys.argv[2:] if a != '--en']
+if '--en' in sys.argv:
+    kit.SPRACHE = 'en'
 os.makedirs(ziel, exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch()

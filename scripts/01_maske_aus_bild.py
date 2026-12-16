@@ -14,6 +14,13 @@ hell ist wie das Papier (echte Punze, etwa im e).
 
 Aufruf:
     python3 01_maske_aus_bild.py bild.jpg x0 y0 x1 y1 maske.png
+
+English: Step 1. Turn a rasterised piece of lettering into a clean black-and-white
+mask. The lettering the nine letters of Peitzer Fraktur come from is in a private
+template and not part of this repository; the result of this step is included as
+sources/buchstaben-maske.png. The script documents how the mask was made and can
+be used for your own lettering. The outline is found by thresholding, and every
+area it encloses is filled if it is darker than the paper.
 """
 import sys
 import cv2

@@ -2,7 +2,13 @@
 
 Die Schriften aus fonts/ttf, UnifrakturMaguntia, Crimson Text und Inter müssen
 auf dem Rechner installiert sein, weil Chrome sie über ihren Namen findet.
+
+Building blocks for the graphics, slides and report of Peitzer Fraktur.
+The fonts from fonts/ttf, UnifrakturMaguntia, Crimson Text and Inter must be
+installed, because Chrome finds them by name.  Set SPRACHE = 'en' for English
+output; the English texts are in en.py.
 """
+import re
 import base64, io
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -61,7 +67,30 @@ body{font-family:'Crimson Text',serif;color:var(--ink);-webkit-font-smoothing:an
 .dark .cap{color:#CDBB96}.dark .lab{color:var(--gold)}
 '''
 
+SPRACHE = 'de'      # 'de' oder 'en' / 'de' or 'en'
+_BLOCK = re.compile(r'<(p|li|td|th|h1|h2|h3|figcaption|title)\b([^>]*)>(.*?)</\1>|(<div\b[^>]*class="(?:lab|cap|box)"[^>]*>)(.*?)</div>', re.S)
+
+def uebersetzen(html):
+    """Deutsche Texte durch die englischen aus en.py ersetzen, wenn SPRACHE 'en' ist.
+    Replace the German texts with the English ones from en.py when SPRACHE is 'en'."""
+    if SPRACHE != 'en':
+        return html
+    import en
+    def block(m):
+        if m.group(1):
+            t = m.group(3)
+            return f'<{m.group(1)}{m.group(2)}>{en.SEG.get(t, t)}</{m.group(1)}>'
+        t = m.group(5)
+        return f'{m.group(4)}{en.SEG.get(t, t)}</div>'
+    html = _BLOCK.sub(block, html)
+    for de, e in sorted(en.ROH, key=lambda x: -len(x[0])):
+        html = html.replace(de, e)
+    return html
+
 def page(inner, w, h, extra=''):
+    return uebersetzen(_page(inner, w, h, extra))
+
+def _page(inner, w, h, extra=''):
     return f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>{CSS}{extra}</style></head><body><div id="g" class="g-wrap" style="width:{w}px;height:{h}px">{inner}</div></body></html>'
 
 # ---------------------------------------------------------------- Grafiken

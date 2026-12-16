@@ -7,6 +7,11 @@ Ausgabe:  eine Zwischenschrift (TTF) mit den neun nachgezeichneten Buchstaben.
 
 Aufruf:
     python3 02_buchstaben_nachzeichnen.py MASKE.png BASIS.ttf ZIEL.ttf
+
+English: Step 2. Trace the nine letters of the mask as vectors and put them into
+the base font. Input: the mask (black = letter, nine letters in alphabetical order)
+and UnifrakturMaguntia-Book.ttf. Output: an intermediate font (TTF).
+Usage: python3 02_buchstaben_nachzeichnen.py MASK.png BASE.ttf TARGET.ttf
 """
 import os
 import sys
