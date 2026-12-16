@@ -21,6 +21,15 @@ UnifrakturMaguntia und wurden in der Strichstärke angeglichen.
 
 Änderungen
 ----------
+16. Dezember 2026 – Version 2.2
+- Niedersorbische Buchstaben č, ć, ě, ł, ń, ŕ, ś, ź (klein und groß), aus
+  Grundform und Akzent zusammengesetzt.
+- Ligaturen ch, ck und tz (und ſch) aus den neuen Formen zusammengesetzt und
+  als rlig/liga wieder eingetragen.
+- Zwei Zierstücke im privaten Bereich: Karpfen (U+E000) und Peitzer
+  Festungsturm (U+E001).
+- 288 statt 270 Zeichen je Schnitt. Die vorhandenen Zeichen sind unverändert.
+
 15. Dezember 2026 – Version 2.1
 - Light neu berechnet: Der Umriss wird gleichmäßig um 20 Einheiten je Seite
   nach innen versetzt, bei 9 Zeichen um weniger. Version 2.0 hatte kleine
@@ -45,7 +54,7 @@ UnifrakturMaguntia und wurden in der Strichstärke angeglichen.
 Bekannte Grenzen
 ----------------
 - ë, ì, í, î, ï und š haben noch die Grundform aus UnifrakturMaguntia.
-- Ligaturen mit den neun Buchstaben fehlen (ch, ck, tz, fi und andere).
+- Ligaturen mit den neun Buchstaben fehlen bis auf ch, ck und tz (fi und andere).
 - Light und Bold sind berechnet, nicht gezeichnet.
 - Die Herkunft des Schriftzugs, nach dem die neun Buchstaben gezeichnet
   wurden, ist unbekannt.
@@ -83,6 +92,15 @@ stroke weight.
 
 Changes
 -------
+16 December 2026 – Version 2.2
+- Lower Sorbian letters č, ć, ě, ł, ń, ŕ, ś, ź (lowercase and capital),
+  composed of base shape and accent.
+- Ligatures ch, ck and tz (and ſch) composed from the new shapes and entered
+  again as rlig/liga.
+- Two ornaments in the Private Use Area: carp (U+E000) and the Peitz fortress
+  tower (U+E001).
+- 288 instead of 270 glyphs per style. The existing glyphs are unchanged.
+
 15 December 2026 – Version 2.1
 - Light recomputed: the outline is moved evenly by 20 units per side
   inwards, by less for 9 glyphs. Version 2.0 had small thickenings on the
@@ -107,7 +125,8 @@ Changes
 Known limitations
 -----------------
 - ë, ì, í, î, ï and š still have the base shape from UnifrakturMaguntia.
-- Ligatures with the nine letters are missing (ch, ck, tz, fi and others).
+- Ligatures with the nine letters are missing except ch, ck and tz (fi and
+  others).
 - Light and Bold are computed, not drawn.
 - The origin of the lettering from which the nine letters were drawn is
   unknown.

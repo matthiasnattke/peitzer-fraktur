@@ -371,11 +371,22 @@ SEG = {
         'Matthias Nattke and Uwe Ackermann, built together with Claude',
 }
 
+SEG.update({
+    'Neu in Version 2.2': 'New in version 2.2',
+    'Niedersorbisch': 'Lower Sorbian',
+    'Ligaturen': 'Ligatures',
+    'Zierstücke': 'Ornaments',
+    'Sechzehn Buchstaben für Ortsnamen und Texte der Region': 'Sixteen letters for place names and texts of the region',
+    'Aus den neuen Formen zusammengesetzt, ersetzen sich beim Schreiben von selbst': 'Composed from the new shapes, substituted automatically while typing',
+    'Karpfen und Peitzer Festungsturm, vereinfacht, auf U+E000 und U+E001': 'Carp and the Peitz fortress tower, simplified, at U+E000 and U+E001',
+})
+
 ROH = [
     ('Eine freie Frakturschrift in sieben Schnitten', 'A free blackletter typeface in seven styles'),
     ('Neun Buchstaben nach einem Schriftzug gezeichnet, der Rest aus UnifrakturMaguntia',
      'Nine letters drawn from a piece of lettering, the rest from UnifrakturMaguntia'),
-    ('270 Zeichen · SIL Open Font License 1.1 · Dezember 2026', '270 glyphs · SIL Open Font License 1.1 · December 2026'),
+    ('288 Zeichen · SIL Open Font License 1.1 · Dezember 2026', '288 glyphs · SIL Open Font License 1.1 · December 2026'),
+    ('Drei Peitzer Eigenheiten', 'Three local features'),
     ('Vom Bild zur Schriftfamilie', 'From image to type family'),
     ('Drei Gewichte aus einem Umriss', 'Three weights from one outline'),
     ('Stammbreite des n in Schrifteinheiten (2048 je Geviert)', 'Stem width of the n in font units (2048 per em)'),
