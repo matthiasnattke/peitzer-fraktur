@@ -6,7 +6,7 @@
 
 A free Fraktur (blackletter) typeface in seven styles. Nine letters, **c, e, G, h, i, n, s, t and u**, were redrawn from a rasterised piece of lettering. All other glyphs come from [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) and were adjusted in stroke weight.
 
-**Download:** version 2.2 is in [`fonts/ttf`](fonts/ttf) and [`fonts/webfonts`](fonts/webfonts). The package of the previous version: [PeitzerFraktur-2.1.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.1/PeitzerFraktur-2.1.zip).
+**Download:** [PeitzerFraktur-2.2.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.2/PeitzerFraktur-2.2.zip) (all seven styles as TTF and WOFF2, 0.7 MB). The individual files are in [`fonts/ttf`](fonts/ttf) and [`fonts/webfonts`](fonts/webfonts).
 
 How the typeface was made is told in the [blog post on couch-blog.de](https://couch-blog.de/peitzer-fraktur), in the [report](docs/Peitzer-Fraktur-Report.pdf) and in the [slides](docs/Peitzer-Fraktur-Slides.pdf).
 
