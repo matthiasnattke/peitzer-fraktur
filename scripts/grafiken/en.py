@@ -418,3 +418,36 @@ ROH = [
     ('Der Weg der Entstehung', 'How it was made'),
     ('<html lang="de">', '<html lang="en">'),
 ]
+
+# ---------------------------------------------------------------- Version 2.3
+SEG.update({
+    'Bericht · Version 2.3 · 18. Dezember 2026': 'Report · version 2.3 · 18 December 2026',
+    'Wie aus neun Buchstaben eines Bildes eine freie Schriftfamilie in acht Schnitten wurde.':
+        'How nine letters from an image became a free type family in eight styles.',
+    'Acht Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur, Versal und Text, mit je 288 Zeichen (bis Version 2.1 waren es 270).':
+        'Eight styles: Light, Regular, Bold, Italic, Bold Italic, Kontur, Versal and Text, with 288 glyphs each (270 up to version 2.1).',
+    'Regular enthält die nachgezeichneten Formen. Alle anderen Schnitte sind daraus berechnet; im Schnitt Text sind zudem 30 Buchstaben neu konstruiert.':
+        'Regular holds the traced shapes. All other styles are computed from it; in the Text style 30 letters are newly constructed as well.',
+    'Abbildung 6: Die Familie, hier schon mit dem Schnitt Text aus Version 2.3.':
+        'Figure 6: The family, shown here with the Text style from version 2.3.',
+    'Alle acht Schnitte als TTF und WOFF2, die Bauskripte, die Maske der neun Buchstaben und diese Unterlagen liegen auf GitHub.':
+        'All eight styles as TTF and WOFF2, the build scripts, the mask of the nine letters and these documents are on GitHub.',
+    '10 Version 2.3: der Lese-Schnitt Text': '10 Version 2.3: the reading style Text',
+    'Am 18. Dezember 2026 kam ein achter Schnitt dazu. Er ist für kleine Größen am Bildschirm gedacht, etwa Vorspann, Zitate und Bildunterschriften, und entsteht aus dem Schnitt Regular. Die sieben anderen Schnitte blieben unverändert.':
+        'On 18 December 2026 an eighth style was added. It is meant for small sizes on screen, such as standfirsts, quotations and captions, and is built from the Regular style. The seven other styles stayed unchanged.',
+    '<b>Kontrast und Laufweite.</b> Die Stämme sind um 22 Einheiten je Seite schmaler; der Stamm des n misst rund 168 statt 212 Einheiten. Haarstriche behalten ihre Stärke: Teile, die dünner als 70 Einheiten sind, bleiben ganz erhalten, Teile bis 120 Einheiten verlieren die Hälfte. Jedes Zeichen hat 22 Einheiten mehr Abstand.':
+        '<b>Contrast and spacing.</b> Stems are 22 units per side thinner; the stem of the n measures about 168 instead of 212 units. Hairlines keep their weight: parts thinner than 70 units are fully preserved, parts up to 120 units lose half. Every glyph has 22 units of extra spacing.',
+    '<b>Neue Buchstaben.</b> Die Großbuchstaben A bis Z und die Kleinbuchstaben k, x, y und z sind neu konstruiert: Eine simulierte Breitfeder, 35 Grad schräg gehalten, fährt Linienzüge ab. Bögen sind geknickt statt rund. 41 Akzentbuchstaben übernehmen den Akzent der alten Zeichnung.':
+        '<b>New letters.</b> The capitals A to Z and the lowercase k, x, y and z are newly constructed: a simulated broad-nib pen, held at 35 degrees, follows stroke paths. Curves are broken instead of round. 41 accented letters reuse the accent of the old drawing.',
+    '<b>Unterschneidung.</b> Für 580 Buchstabenpaare ist der Abstand aus den Umrissen gemessen und verringert.':
+        '<b>Kerning.</b> For 580 letter pairs the gap was measured from the outlines and reduced.',
+    'Abbildung 10: Der Schnitt Text neben dem Schnitt Regular in drei Größen.':
+        'Figure 10: The Text style next to Regular in three sizes.',
+    '<b>Grenzen des Schnitts Text:</b> Die Großbuchstaben sind eher eine gebrochene Antiqua als Fraktur. Die Formen sind berechnet und nicht von Hand ausgeglichen. ck und tz stehen nebeneinander statt als Ligatur. Bei acht Zeichen griff eine einfachere Ersatzrechnung. Geprüft wurde der Schnitt nur im Browser.':
+        '<b>Limits of the Text style:</b> The capitals are closer to a broken roman than to Fraktur. The shapes are computed and not balanced by hand. ck and tz stand side by side instead of forming ligatures. For eight glyphs a simpler fallback calculation was used. The style was checked only in a browser.',
+    '11 Dateien und Lizenz': '11 Files and license',
+    'Acht Schnitte als TTF und WOFF2': 'Eight styles as TTF and WOFF2',
+    'Fünf Schritte: Maske aus Bild, Nachzeichnen, Familie bauen, Webfonts, Schnitt Text':
+        'Five steps: mask from image, tracing, building the family, web fonts, Text style',
+})
+ROH.append(('Eine freie Frakturschrift in acht Schnitten', 'A free blackletter typeface in eight styles'))

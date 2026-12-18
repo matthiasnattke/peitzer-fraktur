@@ -216,7 +216,7 @@ nm = f['name']; keys = {(r.platformID, r.platEncID, r.langID) for r in nm.names}
 nm.names = [r for r in nm.names if r.nameID not in (1, 2, 3, 4, 5, 6, 10, 16, 17)]
 ps = 'PeitzerFrakturText-Regular'
 for k in keys:
-    for nid, s in ((1, FAM + ' Text'), (2, 'Regular'), (3, f'{ps} {VERSION} 2026-12-18'), (4, FAM + ' Text'), (5, 'Version 2.300'), (6, ps), (10, NOTE), (16, FAM), (17, 'Text')):
+    for nid, s in ((1, FAM + ' Text'), (2, 'Regular'), (3, f'{ps} {VERSION} 2026-12-18'), (4, FAM + ' Text'), (5, 'Version 2.300'), (6, ps), (10, NOTE)):       # bewusst ohne Namen 16/17: als eigene Familie, sonst verwechseln Programme Text mit Regular
         nm.setName(s, nid, *k)
 f['head'].fontRevision = 2.3
 ziel = os.path.join(OUT, ps + '.ttf'); f.save(ziel)
