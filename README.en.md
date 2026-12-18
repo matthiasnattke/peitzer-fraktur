@@ -34,7 +34,7 @@ The seven other styles are unchanged from version 2.2.
 
 ## The styles
 
-![Seven of the eight styles](specimens/en/02-familie.webp)
+![The eight styles](specimens/en/02-familie.webp)
 
 | Style | In the font menu | How it is made |
 |---|---|---|

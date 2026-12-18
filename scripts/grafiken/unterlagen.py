@@ -22,6 +22,7 @@ if len(sys.argv) > 3 and sys.argv[3] == 'en':
 EN = kit.SPRACHE == 'en'
 PDF_FOLIEN = 'Peitzer-Fraktur-Slides.pdf' if EN else 'Peitzer-Fraktur-Praesentation.pdf'
 PDF_BERICHT = 'Peitzer-Fraktur-Report.pdf' if EN else 'Peitzer-Fraktur-Bericht.pdf'
+TEXTBILD = 'file://' + next(os.path.abspath(os.path.join(BILDER, f)) for f in ('11-text.jpg', '11-text.png', '11-text.webp') if os.path.exists(os.path.join(BILDER, f)))      # aus textschnitt.py
 
 # ------------------------------------------------------------------ Folien
 SCSS = '''
@@ -108,10 +109,11 @@ def slides():
 <li><b>Zu tief.</b> Die Überschrift ragte in die Zeile darunter. Am oberen Rand verankert, setzt PowerPoint die Zeile tiefer als berechnet. Unten verankert sank die Abweichung in der Vorschau von 8 auf 2 Punkt.</li>
 <li><b>Knötchen im Light.</b> Die erste Fassung schützte Haarstriche mit einem Umweg und erzeugte kleine Verdickungen. Version 2.1 trägt einfach gleichmäßig ab.</li></ul></div></div>'''))
     S.append(kit.g_lokal())
+    S.append(f'<div class="g" style="width:1600px;height:900px"><div class="frame"></div><img src="{TEXTBILD}" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);height:796px;border:1px solid rgba(156,123,63,.5)"></div>')
     b = kit.g_beispiele().replace('style="width:1600px;height:1050px"', 'style="width:1600px;height:1050px;zoom:0.857;margin:0 auto"')
     S.append(f'<div class="g" style="width:1600px;height:900px"><div style="position:absolute;left:114px;top:0">{b}</div></div>')
     S.append(text_slide('Mitnehmen', 'Download und Lizenz', f'''<div class="two"><div><ul>
-<li>Alle sieben Schnitte als TTF und WOFF2, die Bauskripte, die Maske der neun Buchstaben und diese Unterlagen liegen auf GitHub.</li>
+<li>Alle acht Schnitte als TTF und WOFF2, die Bauskripte, die Maske der neun Buchstaben und diese Unterlagen liegen auf GitHub.</li>
 <li>Die Schrift steht unter der <b>SIL Open Font License 1.1</b>. Sie darf frei genutzt, verändert und weitergegeben werden, auch gewerblich. Einzeln verkauft werden darf sie nicht.</li>
 <li>Grundlage: UnifrakturMaguntia von j. „mach“ wust, nach der Mainzer Fraktur von Peter Wiegel.</li></ul></div>
 <div style="text-align:center;padding-top:30px"><span class="duo" data-t="Danke" style="font-size:190px;line-height:1.1;--ink:#FBF3DF">Danke</span>
@@ -152,18 +154,18 @@ def fig(name, caption):
 
 def report():
     b = f'''
-<div class="cover"><div class="lab" style="font-size:9pt">Bericht · Version 2.2 · 16. Dezember 2026</div>
+<div class="cover"><div class="lab" style="font-size:9pt">Bericht · Version 2.3 · 18. Dezember 2026</div>
 <div style="margin:16pt 0 6pt"><span class="duo" data-t="Peitzer Fraktur" style="font-size:66pt;line-height:1.1">Peitzer Fraktur</span></div>
 <div class="fr" style="font-size:24pt">Der Weg der Entstehung</div>
 <div class="rule" style="margin:22pt 60pt"></div>
-<p class="lead" style="text-align:center;max-width:120mm;margin:0 auto">Wie aus neun Buchstaben eines Bildes eine freie Schriftfamilie in sieben Schnitten wurde.</p>
+<p class="lead" style="text-align:center;max-width:120mm;margin:0 auto">Wie aus neun Buchstaben eines Bildes eine freie Schriftfamilie in acht Schnitten wurde.</p>
 <p style="text-align:center;margin-top:26pt">Matthias Nattke und Uwe Ackermann<br><span style="color:var(--mute)">gebaut zusammen mit Claude</span></p>
 <p style="text-align:center;font-family:Inter;font-size:9pt;color:var(--gold2);margin-top:8pt">{REPO}</p></div>
 
 <h2>Zusammenfassung</h2>
 <p class="lead">Die Peitzer Fraktur ist eine Abwandlung der freien Schrift UnifrakturMaguntia. Neun Buchstaben, c, e, G, h, i, n, s, t und u, sind nach einem gerasterten Schriftzug neu gezeichnet. Die übrigen Zeichen stammen aus der Grundschrift und wurden in der Strichstärke angeglichen.</p>
-<ul><li>Sieben Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur und Versal, mit je 288 Zeichen (bis Version 2.1 waren es 270).</li>
-<li>Nur Regular enthält gezeichnete Formen. Alle anderen Schnitte sind daraus berechnet.</li>
+<ul><li>Acht Schnitte: Light, Regular, Bold, Italic, Bold Italic, Kontur, Versal und Text, mit je 288 Zeichen (bis Version 2.1 waren es 270).</li>
+<li>Regular enthält die nachgezeichneten Formen. Alle anderen Schnitte sind daraus berechnet; im Schnitt Text sind zudem 30 Buchstaben neu konstruiert.</li>
 <li>Die Schrift steht unter der SIL Open Font License 1.1 und liegt samt Bauskripten auf GitHub.</li>
 <li>Die Vorlage, aus der der Schriftzug stammt, ist privat und nicht Teil der Veröffentlichung. Die Schrift lässt sich trotzdem vollständig aus den veröffentlichten Quellen neu bauen.</li></ul>
 
@@ -209,7 +211,7 @@ def report():
 <tr><td>Kontur</td><td>Ring um den Umriss, 12 Einheiten nach außen und 26 nach innen. Dickten wie Regular.</td><td class="n"></td></tr>
 <tr><td>Versal</td><td>Kleinbuchstaben zeigen auf die Großbuchstaben. In Fraktur nur für einzelne Wörter sinnvoll.</td><td class="n"></td></tr></table>
 {fig('g_gewichte', "Abbildung 5: Das n in den drei Gewichten.")}
-{fig('g_familie', "Abbildung 6: Alle sieben Schnitte.")}
+{fig('g_familie', "Abbildung 6: Die Familie, hier schon mit dem Schnitt Text aus Version 2.3.")}
 <p>Regular, Bold, Italic und Bold Italic bilden eine Familie und lassen sich in Textprogrammen mit den Schaltflächen für Fett und Kursiv umschalten. Light, Kontur und Versal erscheinen als eigene Einträge im Schriftmenü. Unterstreichen ist kein Schnitt. Lage und Stärke der Linie sind in jeder Datei passend zum Gewicht hinterlegt.</p>
 
 <h2>6 Zweifarbiger Satz</h2>
@@ -240,11 +242,19 @@ def report():
 {fig('g_lokal', "Abbildung 9: Die drei Ergänzungen der Version 2.2.")}
 <div class="box"><b>Grenzen der Ergänzungen:</b> Die sorbischen Buchstaben hat kein Muttersprachler geprüft, der Strich im Ł ist knapp. Die Ligaturen sind zusammengeschoben, nicht gezeichnet. Im Schnitt Italic stehen die Zierstücke schräg.</div>
 
-<h2>10 Dateien und Lizenz</h2>
+<h2>10 Version 2.3: der Lese-Schnitt Text</h2>
+<p>Am 18. Dezember 2026 kam ein achter Schnitt dazu. Er ist für kleine Größen am Bildschirm gedacht, etwa Vorspann, Zitate und Bildunterschriften, und entsteht aus dem Schnitt Regular. Die sieben anderen Schnitte blieben unverändert.</p>
+<ul><li><b>Kontrast und Laufweite.</b> Die Stämme sind um 22 Einheiten je Seite schmaler; der Stamm des n misst rund 168 statt 212 Einheiten. Haarstriche behalten ihre Stärke: Teile, die dünner als 70 Einheiten sind, bleiben ganz erhalten, Teile bis 120 Einheiten verlieren die Hälfte. Jedes Zeichen hat 22 Einheiten mehr Abstand.</li>
+<li><b>Neue Buchstaben.</b> Die Großbuchstaben A bis Z und die Kleinbuchstaben k, x, y und z sind neu konstruiert: Eine simulierte Breitfeder, 35 Grad schräg gehalten, fährt Linienzüge ab. Bögen sind geknickt statt rund. 41 Akzentbuchstaben übernehmen den Akzent der alten Zeichnung.</li>
+<li><b>Unterschneidung.</b> Für 580 Buchstabenpaare ist der Abstand aus den Umrissen gemessen und verringert.</li></ul>
+<figure><img src="{TEXTBILD}" style="width:128mm;display:block;margin:0 auto;border:1px solid rgba(156,123,63,.5)"><figcaption>Abbildung 10: Der Schnitt Text neben dem Schnitt Regular in drei Größen.</figcaption></figure>
+<div class="box"><b>Grenzen des Schnitts Text:</b> Die Großbuchstaben sind eher eine gebrochene Antiqua als Fraktur. Die Formen sind berechnet und nicht von Hand ausgeglichen. ck und tz stehen nebeneinander statt als Ligatur. Bei acht Zeichen griff eine einfachere Ersatzrechnung. Geprüft wurde der Schnitt nur im Browser.</div>
+
+<h2>11 Dateien und Lizenz</h2>
 <table><tr><th>Ordner</th><th>Inhalt</th></tr>
-<tr><td><code>fonts/ttf</code>, <code>fonts/webfonts</code></td><td>Sieben Schnitte als TTF und WOFF2</td></tr>
+<tr><td><code>fonts/ttf</code>, <code>fonts/webfonts</code></td><td>Acht Schnitte als TTF und WOFF2</td></tr>
 <tr><td><code>sources</code></td><td>Maske der neun Buchstaben, Grundschrift UnifrakturMaguntia mit Lizenz</td></tr>
-<tr><td><code>scripts</code></td><td>Vier Schritte: Maske aus Bild, Nachzeichnen, Familie bauen, Webfonts</td></tr>
+<tr><td><code>scripts</code></td><td>Fünf Schritte: Maske aus Bild, Nachzeichnen, Familie bauen, Webfonts, Schnitt Text</td></tr>
 <tr><td><code>specimens</code>, <code>docs</code></td><td>Grafiken, dieser Bericht und die Präsentation</td></tr></table>
 <p>Die Schrift steht wie ihre Grundlage unter der SIL Open Font License 1.1. Sie darf frei genutzt, eingebettet, verändert und weitergegeben werden, auch gewerblich. Einzeln verkauft werden darf sie nicht, und Abwandlungen müssen unter derselben Lizenz bleiben. UnifrakturMaguntia stammt von j. „mach“ wust und beruht auf der Mainzer Fraktur von Peter Wiegel.</p>
 <p>Werkzeuge: Python mit fontTools, potracer, skia-pathops, OpenCV und Pillow. Grafiken und PDFs sind mit HTML und Chrome erzeugt.</p>

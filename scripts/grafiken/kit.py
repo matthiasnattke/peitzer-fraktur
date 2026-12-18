@@ -50,7 +50,7 @@ html,body{background:#fff}
 body{font-family:'Crimson Text',serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 .fr{font-family:'Peitzer Fraktur';font-weight:400}.frb{font-family:'Peitzer Fraktur';font-weight:700}
 .fri{font-family:'Peitzer Fraktur';font-style:italic}.frbi{font-family:'Peitzer Fraktur';font-weight:700;font-style:italic}
-.frl{font-family:'Peitzer Fraktur Light'}.frk{font-family:'Peitzer Fraktur Kontur'}.frv{font-family:'Peitzer Fraktur Versal'}
+.frl{font-family:'Peitzer Fraktur Light'}.frk{font-family:'Peitzer Fraktur Kontur'}.frv{font-family:'Peitzer Fraktur Versal'}.frt{font-family:'Peitzer Fraktur Text'}
 .mag{font-family:'UnifrakturMaguntia'}
 .lab{font-family:'Inter',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .cap{font-family:'Crimson Text',serif;font-size:22px;line-height:1.3;color:var(--mute)}
@@ -96,9 +96,9 @@ def _page(inner, w, h, extra=''):
 # ---------------------------------------------------------------- Grafiken
 def g_titel():
     chips = ''.join(f'<span class="{c}" style="font-size:44px;margin:0 20px">{t}</span>' for c, t in
-                    [('frl', 'Light'), ('fr', 'Regular'), ('frb', 'Bold'), ('fri', 'Italic'), ('frk', 'Kontur'), ('frv', 'Versal')])
+                    [('frl', 'Light'), ('fr', 'Regular'), ('frb', 'Bold'), ('fri', 'Italic'), ('frk', 'Kontur'), ('frv', 'Versal'), ('frt', 'Text')])
     return f'''<div class="g" style="width:1600px;height:900px"><div class="frame"></div>
-<div style="position:absolute;top:96px;left:0;right:0;text-align:center" class="lab">Eine freie Frakturschrift in sieben Schnitten</div>
+<div style="position:absolute;top:96px;left:0;right:0;text-align:center" class="lab">Eine freie Frakturschrift in acht Schnitten</div>
 <div style="position:absolute;top:190px;left:0;right:0;text-align:center"><span class="duo" data-t="Peitzer Fraktur" style="font-size:196px;line-height:1.1">Peitzer Fraktur</span></div>
 <div style="position:absolute;top:486px;left:260px;right:260px" class="rule"></div>
 <div style="position:absolute;top:528px;left:0;right:0;text-align:center;line-height:1">{chips}</div>
@@ -107,8 +107,8 @@ def g_titel():
 
 def g_familie():
     rows = [('Light', 'frl', 'Über den Teichen liegt Nebel'), ('Regular', 'fr', 'Zwölf Boxkämpfer jagen Viktor'), ('Bold', 'frb', 'Glockenschlag um Mitternacht'),
-            ('Italic', 'fri', 'Ein Brief aus alter Zeit'), ('Bold Italic', 'frbi', 'Hört, ihr Leute, was geschah'), ('Kontur', 'frk', 'Festschrift und Urkunde'), ('Versal', 'frv', 'Anno 2026')]
-    h = ''.join(f'<div style="display:flex;align-items:baseline;border-bottom:1px solid rgba(156,123,63,.35);padding:13px 0 9px"><div class="lab" style="width:230px;flex:none">{n}</div><div class="{c}" style="font-size:72px;line-height:1.12;white-space:nowrap">{t}</div></div>' for n, c, t in rows)
+            ('Italic', 'fri', 'Ein Brief aus alter Zeit'), ('Bold Italic', 'frbi', 'Hört, ihr Leute, was geschah'), ('Kontur', 'frk', 'Festschrift und Urkunde'), ('Versal', 'frv', 'Anno 2026'), ('Text', 'frt', 'Karpfen, Xaver und Zander')]
+    h = ''.join(f'<div style="display:flex;align-items:baseline;border-bottom:1px solid rgba(156,123,63,.35);padding:9px 0 6px"><div class="lab" style="width:230px;flex:none">{n}</div><div class="{c}" style="font-size:63px;line-height:1.12;white-space:nowrap">{t}</div></div>' for n, c, t in rows)
     return f'<div class="g" style="width:1600px;height:900px"><div class="frame"></div><div style="position:absolute;top:66px;left:110px;right:110px"><div class="lab" style="margin-bottom:8px">Die Familie</div>{h}</div></div>'
 
 def g_weg(dark=False):
