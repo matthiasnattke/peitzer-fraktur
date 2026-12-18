@@ -21,6 +21,14 @@ UnifrakturMaguntia und wurden in der Strichstärke angeglichen.
 
 Änderungen
 ----------
+18. Dezember 2026 – Version 2.3
+- Neuer Schnitt Text (PeitzerFrakturText-Regular) für kleine Größen am
+  Bildschirm: Stämme 22 Einheiten je Seite schmaler, Haarstriche unverändert,
+  22 Einheiten mehr Laufweite. Großbuchstaben A bis Z und k, x, y, z mit
+  simulierter Breitfeder neu gezeichnet, Akzentbuchstaben darauf angepasst,
+  580 Kernpaare. Skript: scripts/05_textschnitt.py.
+- Die sieben anderen Schnitte sind unverändert (Version 2.2).
+
 16. Dezember 2026 – Version 2.2
 - Niedersorbische Buchstaben č, ć, ě, ł, ń, ŕ, ś, ź (klein und groß), aus
   Grundform und Akzent zusammengesetzt.
@@ -92,6 +100,14 @@ stroke weight.
 
 Changes
 -------
+18 December 2026 – Version 2.3
+- New style Text (PeitzerFrakturText-Regular) for small sizes on screen:
+  stems 22 units per side thinner, hairlines unchanged, 22 units of extra
+  spacing. Capitals A to Z and k, x, y, z redrawn with a simulated broad-nib
+  pen, accented letters adapted to them, 580 kerning pairs.
+  Script: scripts/05_textschnitt.py.
+- The seven other styles are unchanged (version 2.2).
+
 16 December 2026 – Version 2.2
 - Lower Sorbian letters č, ć, ě, ł, ń, ŕ, ś, ź (lowercase and capital),
   composed of base shape and accent.

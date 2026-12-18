@@ -4,13 +4,25 @@
 
 ![Peitzer Fraktur](specimens/01-titelbild.webp)
 
-Eine freie Frakturschrift in sieben Schnitten. Neun Buchstaben, **c, e, G, h, i, n, s, t und u**, sind nach einem gerasterten Schriftzug neu gezeichnet. Alle anderen Zeichen stammen aus [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) und wurden in der Strichstärke angeglichen.
+Eine freie Frakturschrift in acht Schnitten. Neun Buchstaben, **c, e, G, h, i, n, s, t und u**, sind nach einem gerasterten Schriftzug neu gezeichnet. Alle anderen Zeichen stammen aus [UnifrakturMaguntia](https://fonts.google.com/specimen/UnifrakturMaguntia) und wurden in der Strichstärke angeglichen.
 
-**Download:** [PeitzerFraktur-2.2.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.2/PeitzerFraktur-2.2.zip) (alle sieben Schnitte als TTF und WOFF2, 0,7 MB). Einzeln liegen die Dateien in [`fonts/ttf`](fonts/ttf) und [`fonts/webfonts`](fonts/webfonts).
+**Download:** [PeitzerFraktur-2.2.zip](https://github.com/matthiasnattke/peitzer-fraktur/releases/download/v2.2/PeitzerFraktur-2.2.zip) (sieben Schnitte als TTF und WOFF2, 0,7 MB). Der achte Schnitt, Text, ist neu in Version 2.3 und noch nicht im Paket. Alle Dateien liegen einzeln in [`fonts/ttf`](fonts/ttf) und [`fonts/webfonts`](fonts/webfonts).
 
 Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https://couch-blog.de/peitzer-fraktur), im [Bericht](docs/Peitzer-Fraktur-Bericht.pdf) und in der [Präsentation](docs/Peitzer-Fraktur-Praesentation.pdf).
 
-## Neu in Version 2.2: drei Peitzer Eigenheiten
+## Neu in Version 2.3: der Lese-Schnitt Text
+
+![Der Schnitt Text neben dem Schnitt Regular](specimens/11-text.webp)
+
+Der Schnitt **Text** ist für kleine Größen am Bildschirm gedacht: Vorspann, Zitate, Bildunterschriften. Für ganze Seiten Fließtext ist auch er nicht gemacht.
+
+- **Leichter und weiter:** Die Stämme sind um 22 Einheiten je Seite schmaler, die Haarstriche behalten ihre Stärke, jedes Zeichen hat 22 Einheiten mehr Abstand.
+- **Vereinfachte Buchstaben:** Die Großbuchstaben A bis Z und die Kleinbuchstaben k, x, y und z sind mit einer simulierten Breitfeder neu gezeichnet, mit geknickten statt runden Bögen. Wer keine Fraktur gewohnt ist, liest sie auf Anhieb.
+- **Unterschneidung:** 580 Buchstabenpaare, aus den Umrissen gemessen.
+
+Die sieben anderen Schnitte sind gegenüber Version 2.2 unverändert.
+
+## Version 2.2: drei Peitzer Eigenheiten
 
 ![Niedersorbische Buchstaben, Ligaturen und Zierstücke](specimens/10-lokal.webp)
 
@@ -20,7 +32,7 @@ Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https:/
 
 ## Die Schnitte
 
-![Die sieben Schnitte](specimens/02-familie.webp)
+![Sieben der acht Schnitte](specimens/02-familie.webp)
 
 | Schnitt | Im Schriftmenü | Entstehung |
 |---|---|---|
@@ -31,6 +43,7 @@ Wie die Schrift entstanden ist, steht im [Blogbeitrag auf couch-blog.de](https:/
 | Light | Peitzer Fraktur Light | Umriss 20 Einheiten je Seite nach innen |
 | Kontur | Peitzer Fraktur Kontur | Ring um den Umriss, 12 Einheiten außen und 26 innen |
 | Versal | Peitzer Fraktur Versal | Kleinbuchstaben zeigen auf die Großbuchstaben |
+| Text | Peitzer Fraktur Text | Stämme 22 Einheiten je Seite schmaler, Großbuchstaben und k, x, y, z neu gezeichnet |
 
 Jeder Schnitt hat 288 Zeichen. Eine Einheit ist 1/2048 der Schriftgröße.
 
@@ -68,7 +81,7 @@ In PowerPoint sitzt die Schrift tiefer, als die Maße der Datei erwarten lassen.
 h1 { font-family: "Peitzer Fraktur", serif; }
 ```
 
-Die WOFF2-Dateien liegen in `fonts/webfonts`, zwischen 37 und 64 KB je Schnitt.
+Die WOFF2-Dateien liegen in `fonts/webfonts`, zwischen 38 und 65 KB je Schnitt.
 
 ## Beispiele
 
@@ -83,6 +96,7 @@ pip install -r requirements.txt
 python3 scripts/02_buchstaben_nachzeichnen.py sources/buchstaben-maske.png \
         sources/basisschrift/UnifrakturMaguntia-Book.ttf build/zwischenschrift.ttf
 python3 scripts/03_familie_bauen.py build/zwischenschrift.ttf build/ttf
+python3 scripts/05_textschnitt.py build/ttf/PeitzerFraktur-Regular.ttf build/ttf
 python3 scripts/04_webfonts.py build/ttf build/webfonts
 ```
 
@@ -91,6 +105,7 @@ python3 scripts/04_webfonts.py build/ttf build/webfonts
 | `01_maske_aus_bild.py` | macht aus einem zweifarbigen Schriftzug im Bild eine Schwarz-Weiß-Maske (zur Dokumentation und für eigene Schriftzüge) |
 | `02_buchstaben_nachzeichnen.py` | zeichnet die Buchstaben der Maske mit potrace nach, baut sie in die Grundschrift ein, entfernt betroffene Ligaturen, setzt das ü neu zusammen |
 | `03_familie_bauen.py` | berechnet die sieben Schnitte mit skia-pathops und setzt Namen und Stilverknüpfung |
+| `05_textschnitt.py` | baut aus dem Schnitt Regular den Schnitt Text: Kontrast, Laufweite, Breitfeder-Buchstaben, Akzente, Unterschneidung |
 | `04_webfonts.py` | speichert die TTF-Dateien als WOFF2 |
 | `grafiken/` | erzeugt die Grafiken, die Präsentation und den Bericht mit HTML und Chrome, auf Deutsch und Englisch (`--en` bzw. `en`) |
 
@@ -103,6 +118,7 @@ python3 scripts/04_webfonts.py build/ttf build/webfonts
 - Light und Bold sind berechnet, nicht gezeichnet. Italic ist eine schräggestellte Regular.
 - Die Ligaturen ch, ck und tz sind aus Einzelformen zusammengeschoben, nicht eigens gezeichnet. Weitere Ligaturen mit den neun Buchstaben fehlen.
 - Die niedersorbischen Buchstaben sind aus Grundform und Akzent zusammengesetzt; ein Muttersprachler hat sie nicht geprüft. Der Strich im Ł ist knapp geraten.
+- Im Schnitt Text sind die Großbuchstaben eher eine gebrochene Antiqua als Fraktur; als Schriftzug wirkt er schwächer als Regular. Seine Buchstaben sind aus Linienzügen berechnet, nicht von Hand ausgeglichen. ck und tz stehen dort nebeneinander statt als Ligatur. Geprüft wurde er nur im Browser (Chromium), nicht in Word oder PowerPoint.
 - Im Schnitt Italic stehen auch die Zierstücke schräg. Im Schnitt Versal gibt es keine Ligaturen.
 - ë, ì, í, î, ï und š haben noch die Grundform aus UnifrakturMaguntia.
 - Die Herkunft des Schriftzugs ist unbekannt. Unter elf freien Frakturschriften und den 75 Frakturfamilien bei Adobe Fonts fand sich keine Übereinstimmung.
