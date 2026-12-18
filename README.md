@@ -32,7 +32,7 @@ Die sieben anderen Schnitte sind gegenüber Version 2.2 unverändert.
 
 ## Die Schnitte
 
-![Sieben der acht Schnitte](specimens/02-familie.webp)
+![Die acht Schnitte](specimens/02-familie.webp)
 
 | Schnitt | Im Schriftmenü | Entstehung |
 |---|---|---|
